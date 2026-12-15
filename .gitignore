@@ -1,0 +1,8 @@
+build/
+external/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+.DS_Store
+Thumbs.db
