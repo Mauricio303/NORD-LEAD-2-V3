@@ -13,6 +13,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unpack v3 source zip
+        shell: pwsh
+        run: |
+          $z = Get-ChildItem -Filter "NordLead2VST3_v3*.zip" | Select-Object -First 1
+          if (-not $z) { throw "No se encontro NordLead2VST3_v3*.zip en el repo" }
+          Expand-Archive -Path $z.FullName -DestinationPath . -Force
+
       - name: Configure CMake
         run: cmake -B build -G "Visual Studio 17 2022" -A x64
 
